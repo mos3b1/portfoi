@@ -147,7 +147,7 @@ export const Header = () => {
                   </Row>
                 </>
               )}
-              {routes["/gallery"] && (
+              {routes["/gallery"] && gallery.display && (
                 <>
                   <Row s={{ hide: true }}>
                     <ToggleButton
