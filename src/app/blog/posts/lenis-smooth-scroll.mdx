@@ -1,0 +1,81 @@
+---
+title: "Lenis — The Smooth Scroll Library Nobody Talks About"
+publishedAt: "2025-01-10"
+summary: "Lenis is a tiny smooth scroll library that makes every website feel premium. Here is how to set it up correctly with GSAP ScrollTrigger in Next.js."
+tag: "Tools"
+image: "/blog/posts/og?tool=lenis"
+---
+
+## What is Lenis?
+
+Lenis is a lightweight smooth scroll library created by the team at Studio Freight. It replaces the browser's default scroll behavior with a smooth, physics-based scroll that feels like native mobile scrolling on desktop.
+
+Visit any Awwwards-featured website and it almost certainly uses Lenis or something similar.
+
+## Why It Matters
+
+The difference between a regular website and a premium website is often just the scroll feel. Lenis gives you that buttery smooth scroll that makes users say "wow, this feels different."
+
+Without Lenis — scroll feels mechanical and abrupt.
+With Lenis — scroll feels like floating through the page.
+
+## Setup in Next.js With GSAP
+
+The most important part of Lenis setup is connecting it to GSAP's ticker. Without this, ScrollTrigger will not work correctly with smooth scroll.
+
+```javascript
+// src/components/SmoothScroll.jsx
+"use client"
+import { useEffect } from "react"
+import Lenis from "lenis"
+import { gsap } from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+
+gsap.registerPlugin(ScrollTrigger)
+
+export default function SmoothScroll({ children }) {
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    })
+
+    // Connect Lenis to GSAP ticker
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000)
+    })
+    
+    gsap.ticker.lagSmoothing(0)
+
+    return () => {
+      lenis.destroy()
+    }
+  }, [])
+
+  return <>{children}</>
+}
+```
+
+## The Critical Line Most Tutorials Miss
+
+```javascript
+gsap.ticker.add((time) => {
+  lenis.raf(time * 1000)
+})
+```
+
+This line connects Lenis to GSAP's animation ticker. Without it, ScrollTrigger reads the wrong scroll position and all your scroll animations will be offset or broken.
+
+## Installation
+
+```bash
+npm install lenis
+```
+
+That is the entire installation. No complex configuration needed.
+
+## My Advice
+
+Add Lenis to every project. It takes 5 minutes to set up and instantly makes everything feel more premium. Your users will not know why your website feels better — they will just feel it.
+
+Pair it with GSAP ScrollTrigger and you have the foundation for Awwwards-level scroll experiences.

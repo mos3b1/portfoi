@@ -1,0 +1,52 @@
+---
+title: "Next.js — Why I Chose It Over Plain React"
+publishedAt: "2025-02-20"
+summary: "From learning React to switching to Next.js App Router — here is why Next.js became my go-to framework for every project."
+tag: "Tools"
+image: "/blog/posts/og?tool=nextjs"
+---
+
+## The Switch From React to Next.js
+
+After learning React, I started building projects and quickly ran into the same problems every time:
+- No built-in routing
+- SEO was painful
+- API calls everywhere felt messy
+- Deployment required extra configuration
+
+Then I discovered Next.js and never looked back.
+
+## What Makes Next.js Special
+
+**App Router** — File-based routing, layouts, loading states, and error boundaries built in. Changed how I think about building applications.
+
+**Server Components** — By default components render on the server. Faster initial load, better SEO, less JavaScript sent to the browser.
+
+**API Routes** — Building a backend inside your frontend project. No need for separate Express server for simple APIs.
+
+**next/image** — Automatic image optimization, lazy loading, responsive sizes. Every image optimized without thinking about it.
+
+**next/font** — Load Google Fonts with zero layout shift and automatic self-hosting. My portfolio uses Fraunces and Plus Jakarta Sans loaded this way.
+
+## The App Router Pattern I Use
+
+```javascript
+// src/app/layout.jsx
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <Navbar />
+        {children}
+        <Footer />
+      </body>
+    </html>
+  )
+}
+```
+
+Clean, simple, every page automatically gets navbar and footer.
+
+## My Advice
+
+Learn React fundamentals first — hooks, state, props, context. Then move to Next.js App Router. The mental model shift from pages to layouts takes a week but is worth it completely.

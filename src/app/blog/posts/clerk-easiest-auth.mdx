@@ -1,0 +1,60 @@
+---
+title: "Clerk — Authentication That Just Works"
+publishedAt: "2025-02-01"
+summary: "I tried building auth from scratch, I tried NextAuth, and then I found Clerk. Here is why Clerk is the best authentication solution for Next.js projects."
+tag: "Tools"
+image: "/blog/posts/og?tool=clerk"
+---
+
+## The Auth Problem
+
+Authentication is one of the most painful parts of building web applications. Getting it wrong means security vulnerabilities. Getting it right from scratch takes weeks.
+
+I tried three approaches:
+1. Building auth from scratch — took forever, not secure enough
+2. NextAuth — flexible but complex configuration
+3. Clerk — works in 10 minutes, production ready
+
+Clerk won immediately.
+
+## What Clerk Gives You
+
+Out of the box with almost zero configuration:
+- Social login: Google, GitHub, Discord
+- Multi-factor authentication
+- User management dashboard
+- Webhooks for user events
+- Organization and team support
+
+## How Simple It Is
+
+```javascript
+// Protect any route in middleware.js
+import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server"
+
+const isProtectedRoute = createRouteMatcher(["/dashboard(.*)"])
+
+export default clerkMiddleware((auth, req) => {
+  if (isProtectedRoute(req)) auth().protect()
+})
+```
+
+Three lines to protect your entire dashboard. That is the Clerk experience.
+
+## Getting the Current User
+
+```javascript
+// In any Server Component
+import { currentUser } from "@clerk/nextjs/server"
+
+export default async function Dashboard() {
+  const user = await currentUser()
+  return <h1>Welcome, {user.firstName}</h1>
+}
+```
+
+No context providers, no hooks needed in server components. Just call currentUser() and you have everything.
+
+## My Advice
+
+For any project that needs authentication, start with Clerk. It is free for personal projects and side projects. You will save days of development time and sleep better knowing auth is handled correctly.

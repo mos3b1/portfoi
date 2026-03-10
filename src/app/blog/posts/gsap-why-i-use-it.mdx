@@ -1,0 +1,67 @@
+---
+title: "GSAP — Why I Use It for Every Animation"
+publishedAt: "2025-03-01"
+summary: "GSAP is the industry standard for web animations. Here is why I use it on every project and what makes it better than CSS animations."
+tag: "Tools"
+image: "/blog/posts/og?tool=gsap"
+---
+
+## Why GSAP?
+
+After trying Framer Motion, CSS animations, and vanilla JavaScript, I keep coming back to GSAP. Here is why it is worth learning.
+
+## Performance That Actually Matters
+
+GSAP is consistently 60fps even with complex animations. It handles transforms, opacity, and scroll-linked effects without jank. CSS animations stutter on low-end devices — GSAP does not.
+
+## ScrollTrigger Changes Everything
+
+```javascript
+gsap.to(".card", {
+  scrollTrigger: {
+    trigger: ".section",
+    start: "top center",
+    end: "bottom center",
+    scrub: 1
+  },
+  y: -100,
+  opacity: 1
+})
+```
+
+Pinned sections, parallax, scroll-linked timelines — all possible with clean readable code.
+
+## Timeline Control
+
+```javascript
+const tl = gsap.timeline()
+tl.from(".title", { y: 50, opacity: 0, duration: 0.8 })
+  .from(".subtitle", { y: 30, opacity: 0 }, "-=0.4")
+  .from(".button", { scale: 0.9, opacity: 0 }, "-=0.2")
+```
+
+Sequencing, overlaps, precise timing — all readable and maintainable.
+
+## useGSAP Hook in React
+
+```javascript
+import { useGSAP } from "@gsap/react"
+
+useGSAP(() => {
+  gsap.from(".element", { opacity: 0, y: 20 })
+}, { scope: containerRef })
+```
+
+Automatic cleanup, no memory leaks, works perfectly in Next.js App Router.
+
+## What I Built
+
+- Chocolate brand site with scroll storytelling
+- Animation showcase with 10+ GSAP techniques
+- Personal portfolio with sticky cards and SVG draws
+
+## Learn GSAP
+
+Start with tweens and timelines, then move to ScrollTrigger. The JSMastery GSAP course covers everything from basics to Awwwards-level work.
+
+GSAP is not just a library — it is a superpower.

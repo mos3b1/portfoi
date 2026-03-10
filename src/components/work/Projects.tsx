@@ -7,6 +7,16 @@ interface ProjectsProps {
   exclude?: string[];
 }
 
+// Custom project order - most impressive first
+const PROJECT_ORDER = [
+  "traveldash",
+  "macos-portfolio",
+  "zoom-clone",
+  "habit-tracker",
+  "chocolate-gsap",
+  "gsap-animations",
+];
+
 export function Projects({ range, exclude }: ProjectsProps) {
   let allProjects = getPosts(["src", "app", "work", "projects"]);
 
@@ -15,7 +25,19 @@ export function Projects({ range, exclude }: ProjectsProps) {
     allProjects = allProjects.filter((post) => !exclude.includes(post.slug));
   }
 
+  // Sort by custom order, fallback to date for any new projects
   const sortedProjects = allProjects.sort((a, b) => {
+    const indexA = PROJECT_ORDER.indexOf(a.slug);
+    const indexB = PROJECT_ORDER.indexOf(b.slug);
+    
+    // If both projects are in custom order, use that
+    if (indexA !== -1 && indexB !== -1) {
+      return indexA - indexB;
+    }
+    // If only one is in custom order, prioritize it
+    if (indexA !== -1) return -1;
+    if (indexB !== -1) return 1;
+    // Fallback to date sorting for new/unordered projects
     return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
   });
 

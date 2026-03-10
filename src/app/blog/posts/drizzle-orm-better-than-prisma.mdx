@@ -1,0 +1,50 @@
+---
+title: "Drizzle ORM — Why I Switched From Prisma"
+publishedAt: "2025-02-10"
+summary: "Drizzle ORM is lightweight, type-safe, and feels like writing SQL but with all the benefits of TypeScript. Here is why I use it for every full stack project."
+tag: "Tools"
+image: "/blog/posts/og?tool=drizzle"
+---
+
+## What is Drizzle ORM?
+
+Drizzle is a TypeScript ORM that gives you type-safe database queries that look and feel like SQL. Unlike Prisma which abstracts everything away, Drizzle keeps you close to the database while still giving you full type safety.
+
+## Why Drizzle Over Prisma
+
+**Prisma problems:**
+- Heavy client bundle size
+- Slow cold starts on serverless
+- Complex migration workflow
+- Feels too magical — hard to debug
+
+**Drizzle advantages:**
+- Tiny bundle size — perfect for serverless
+- SQL-like syntax — you always know what query runs
+- Fast cold starts on Vercel and Cloudflare
+- Schema is just TypeScript — no separate .prisma file
+
+## How I Define a Schema
+
+```javascript
+// src/db/schema.js
+import { pgTable, text, timestamp, boolean } from "drizzle-orm/pg-core"
+
+export const habits = pgTable("habits", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull(),
+  name: text("name").notNull(),
+  completed: boolean("completed").default(false),
+  createdAt: timestamp("created_at").defaultNow()
+})
+```
+
+Clean, readable, fully type-safe. No magic, no black box.
+
+## My Stack With Drizzle
+
+Drizzle + PostgreSQL (Neon) + Next.js App Router + Clerk for auth = the perfect full stack setup for modern web apps.
+
+## My Advice
+
+If you are starting a new project use Drizzle. If you are already using Prisma and it works, do not switch just for the sake of it. But for serverless deployments on Vercel, Drizzle is the clear winner.
